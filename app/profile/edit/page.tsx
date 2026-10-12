@@ -35,6 +35,7 @@ const user = await prisma.user.findUnique({
       profession: true,
       education: true,
       city: true,
+      state: true,
       religion: true,
       community: true,
       motherTongue: true,

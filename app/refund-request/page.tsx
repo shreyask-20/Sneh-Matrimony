@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Loader2, CheckCircle, ArrowLeft } from "lucide-react";
 import InfoPageLayout from "@/components/info/InfoPageLayout";
 import Button from "@/components/shared/Button";
+import { REFUND_WINDOW_DAYS } from "@/lib/refundPolicy";
 
 const REASONS = [
   "Changed mind",
@@ -79,7 +80,7 @@ export default function RefundRequestPage() {
   return (
     <InfoPageLayout
       title="Request a refund"
-      subtitle="If you have changed your mind or face any issues, submit your request below and we will get back to you."
+      subtitle={`If you have changed your mind or face any issues, submit your request within ${REFUND_WINDOW_DAYS} days of your payment and we will get back to you.`}
     >
       <div className="glass-card rounded-3xl p-6 sm:p-8">
         <form className="space-y-5" onSubmit={handleSubmit}>
@@ -137,8 +138,10 @@ export default function RefundRequestPage() {
 
         <div className="mt-6 rounded-2xl border border-slate-100 bg-slate-50/70 p-4 text-xs leading-relaxed text-slate-500 dark:border-white/10 dark:bg-white/[0.03] dark:text-slate-400">
           <p>
-            Refund requests are reviewed manually. Processing typically takes 2–3 business days.
-            You will receive an update at your registered email address.
+            Refund requests must be raised within {REFUND_WINDOW_DAYS} days of your
+            payment date. Requests inside that window are reviewed manually, and
+            processing typically takes 2–3 business days. You will receive an update
+            at your registered email address.
           </p>
         </div>
       </div>

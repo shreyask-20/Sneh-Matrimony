@@ -14,6 +14,7 @@ type RegisterPayload = {
   profession?: string;
   education?: string;
   city?: string;
+  state?: string;
   preferredAgeRange?: string;
   religionCommunity?: string;
   locationPreference?: string;
@@ -124,6 +125,7 @@ export async function POST(request: Request) {
       profession: body.profession?.trim() || null,
       education: body.education?.trim() || null,
       city: body.city?.trim() || null,
+      state: body.state?.trim() || null,
       bio: body.bio?.trim() || null,
       termsAccepted: true,
       termsAcceptedAt: new Date(),

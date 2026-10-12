@@ -254,6 +254,7 @@ export async function getCandidateProfiles({
         lastName: true,
         birthDate: true,
         city: true,
+        state: true,
         profession: true,
         education: true,
         religion: true,

@@ -63,6 +63,7 @@ model User {
   profession     String?
   education      String?
   city           String?
+  state          String?
   religion       String?
   community      String?
   motherTongue   String?
@@ -108,6 +109,7 @@ model User {
   // Indexes for browse/filter queries — eliminates full table scans
   @@index([isApproved, profileVisible, gender])
   @@index([isApproved, profileVisible, city])
+  @@index([isApproved, profileVisible, state])
   @@index([isApproved, profileVisible, religion])
   @@index([isApproved, profileVisible, education])
   @@index([isApproved, profileVisible, profession])
@@ -309,6 +311,7 @@ model Payment {
   razorpayOrderId   String           @unique
   razorpayPaymentId String?          @unique
   razorpaySignature String?
+  paidAt         DateTime?
   createdAt         DateTime         @default(now())
   updatedAt         DateTime         @updatedAt
 

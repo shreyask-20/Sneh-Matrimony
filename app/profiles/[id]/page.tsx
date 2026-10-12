@@ -133,6 +133,7 @@ export default async function PublicProfilePage({
       lastName: true,
       birthDate: true,
       city: true,
+      state: true,
       email: true,
       emailVerified: true,
       phone: true,
@@ -365,7 +366,7 @@ export default async function PublicProfilePage({
                 <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
                   {[
                     user.profession,
-                    user.city,
+                    [user.city, user.state].filter(Boolean).join(", "),
                     user.height,
                     user.religion,
                   ]

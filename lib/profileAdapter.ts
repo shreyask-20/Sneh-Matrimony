@@ -8,6 +8,7 @@ export type UserForCard = {
   lastName: string | null;
   birthDate: Date | null;
   city: string | null;
+  state: string | null;
   profession: string | null;
   education: string | null;
   religion: string | null;
@@ -42,7 +43,7 @@ export function userToProfile(user: UserForCard): Profile {
     id: hashId(user.id),
     name,
     age,
-    location: user.city ?? "",
+    location: [user.city, user.state].filter(Boolean).join(", "),
     faith: user.religion ?? "",
     education: user.education ?? "",
     height: user.height ?? "",

@@ -65,7 +65,8 @@ const sections = [
   {
     title: "7. Paid Services",
     items: [
-      "Fees paid for premium or assisted services are non-refundable unless otherwise stated.",
+      "Refund requests for premium or assisted services must be raised within 10 days of the payment date. Requests made after this window are not eligible for a refund.",
+      "Eligible refund requests are reviewed by our team and processed to the original payment method within 2–3 business days of approval.",
       "Membership benefits are available only for the registered profile and cannot be transferred.",
     ],
   },

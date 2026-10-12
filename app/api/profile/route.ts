@@ -15,6 +15,7 @@ type UpdatePayload = {
   profession?: string;
   education?: string;
   city?: string;
+  state?: string;
   religion?: string;
   community?: string;
   motherTongue?: string;
@@ -72,6 +73,7 @@ export async function GET() {
         profession: true,
         education: true,
         city: true,
+        state: true,
         religion: true,
         community: true,
         motherTongue: true,
@@ -115,6 +117,7 @@ export async function PATCH(request: Request) {
     const fullName = sanitizeString(body.fullName, VALIDATION.MAX_NAME_LENGTH);
     const bio = body.bio != null ? sanitizeString(body.bio, VALIDATION.MAX_BIO_LENGTH) : null;
     const city = sanitizeString(body.city, VALIDATION.MAX_CITY_LENGTH);
+    const state = sanitizeString(body.state, VALIDATION.MAX_STATE_LENGTH);
     const profession = sanitizeString(body.profession, VALIDATION.MAX_PROFESSION_LENGTH);
     const education = sanitizeString(body.education, VALIDATION.MAX_EDUCATION_LENGTH);
     const birthDate = body.birthDate?.trim() ?? "";
@@ -255,6 +258,7 @@ export async function PATCH(request: Request) {
         profession,
         education,
         city,
+        state: state || null,
         religion: body.religion.trim(),
         community: body.community.trim(),
         motherTongue: body.motherTongue.trim(),

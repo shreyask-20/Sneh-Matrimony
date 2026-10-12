@@ -4,6 +4,10 @@ import { requireUserId } from "@/lib/require-user";
 import { sendRefundRequestEmail } from "@/lib/email";
 import { isRateLimited, getClientIp } from "@/lib/rateLimit";
 import { sanitizeString } from "@/lib/validation";
+import {
+  isPaymentWithinRefundWindow,
+  REFUND_WINDOW_DAYS,
+} from "@/lib/refundPolicy";
 
 const VALID_REASONS = [
   "Changed mind",
@@ -69,6 +73,7 @@ export async function POST(request: NextRequest) {
         plan: true,
         amountPaise: true,
         razorpayPaymentId: true,
+        paidAt: true,
         createdAt: true,
       },
     });
@@ -77,6 +82,17 @@ export async function POST(request: NextRequest) {
       return NextResponse.json(
         { error: "No active payment found to refund" },
         { status: 404 }
+      );
+    }
+
+    if (!isPaymentWithinRefundWindow(payment)) {
+      return NextResponse.json(
+        {
+          error: `Refund requests must be raised within ${REFUND_WINDOW_DAYS} days of payment. This payment is outside that window.`,
+          refundWindowDays: REFUND_WINDOW_DAYS,
+          eligible: false,
+        },
+        { status: 400 }
       );
     }
 
@@ -101,7 +117,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    return NextResponse.json({ success: true });
+    return NextResponse.json({ success: true, refundWindowDays: REFUND_WINDOW_DAYS });
   } catch (error) {
     console.error("Route error:", error);
     return NextResponse.json(

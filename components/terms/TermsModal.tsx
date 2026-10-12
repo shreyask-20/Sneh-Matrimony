@@ -25,7 +25,7 @@ const termsPreview = [
   },
   {
     title: "6. Paid Services",
-    body: "Fees paid for premium or assisted services are non-refundable unless otherwise stated. Membership benefits are available only for the registered profile and cannot be transferred.",
+    body: "Refund requests for premium or assisted services must be raised within 10 days of the payment date. Requests made after this window are not eligible for a refund. Eligible requests are reviewed by our team and processed to the original payment method within 2–3 business days of approval. Membership benefits are available only for the registered profile and cannot be transferred.",
   },
   {
     title: "7. No Guarantee",

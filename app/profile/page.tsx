@@ -38,6 +38,7 @@ export default async function ProfilePage() {
       lastName: true,
       birthDate: true,
       city: true,
+      state: true,
       email: true,
       emailVerified: true,
       phone: true,
@@ -202,7 +203,12 @@ export default async function ProfilePage() {
                   {user.birthDate ? <>, <AgeDisplay birthDate={user.birthDate} /></> : ""}
                 </h1>
                 <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
-                  {[user.profession, user.city, user.height, user.religion]
+                  {[
+                    user.profession,
+                    [user.city, user.state].filter(Boolean).join(", "),
+                    user.height,
+                    user.religion,
+                  ]
                     .filter(Boolean)
                     .join(" · ") || "Member profile"}
                 </p>
@@ -218,6 +224,13 @@ export default async function ProfilePage() {
                   <p className="text-xs uppercase text-slate-400">Profession</p>
                   <p className="font-semibold text-slate-800 dark:text-slate-100">
                     {user.profession ?? "Not shared"}
+                  </p>
+                </div>
+                <div>
+                  <p className="text-xs uppercase text-slate-400">Location</p>
+                  <p className="font-semibold text-slate-800 dark:text-slate-100">
+                    {[user.city, user.state].filter(Boolean).join(", ") ||
+                      "Not shared"}
                   </p>
                 </div>
                 <div>

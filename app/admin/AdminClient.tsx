@@ -19,6 +19,7 @@ type AdminUser = {
   profession: string | null;
   education: string | null;
   city: string | null;
+  state: string | null;
   religion: string | null;
   bio: string | null;
   birthDate: string | null;
@@ -478,6 +479,7 @@ export default function AdminClient({ initialTab }: { initialTab?: string }) {
           user.email,
           user.phone,
           user.city,
+          user.state,
           user.gender,
         ]
           .filter(Boolean)
@@ -1106,7 +1108,7 @@ export default function AdminClient({ initialTab }: { initialTab?: string }) {
                                 )}
                               </div>
                               <p className="mt-0.5 truncate text-xs text-slate-500">
-                                {user.email ?? "No email"} • {user.phone ?? "No phone"} • {user.gender ?? "—"} • {user.city ?? "—"}
+                                {user.email ?? "No email"} • {user.phone ?? "No phone"} • {user.gender ?? "—"} • {[user.city, user.state].filter(Boolean).join(", ") || "—"}
                               </p>
                             </div>
                             <span className={`shrink-0 text-slate-400 transition-transform ${isExpanded ? "rotate-180" : ""}`}>

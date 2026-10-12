@@ -8,6 +8,17 @@ import Button from "../../components/shared/Button";
 import Navbar from "../../components/shared/Navbar";
 import PageBackdrop from "../../components/shared/PageBackdrop";
 import TermsModal from "../../components/terms/TermsModal";
+import ComboField from "@/components/shared/ComboField";
+import {
+  AGE_RANGE_OPTIONS,
+  CITY_OPTIONS,
+  CITIES_BY_STATE,
+  COMMUNITY_OPTIONS,
+  EDUCATION_OPTIONS,
+  PROFESSION_OPTIONS,
+  RELIGION_OPTIONS,
+  STATE_OPTIONS,
+} from "@/lib/profile-options";
 
 const steps = [
   { label: "Basic info", icon: User },
@@ -34,6 +45,7 @@ export default function RegisterPage() {
   const [profession, setProfession] = useState("");
   const [education, setEducation] = useState("");
   const [city, setCity] = useState("");
+const [state, setState] = useState("");
   const [preferredAgeRange, setPreferredAgeRange] = useState("");
   const [religionCommunity, setReligionCommunity] = useState("");
   const [locationPreference, setLocationPreference] = useState("");
@@ -154,6 +166,15 @@ export default function RegisterPage() {
     }
     if (step === 1) {
       if (!gender.trim()) return "Please select gender.";
+      if (
+        state.trim() &&
+        CITIES_BY_STATE[state.trim()] &&
+        city.trim() &&
+        CITY_OPTIONS.includes(city.trim()) &&
+        !CITIES_BY_STATE[state.trim()].includes(city.trim())
+      ) {
+        return `${city.trim()} is not in ${state.trim()}.`;
+      }
     }
     return null;
   };
@@ -282,6 +303,7 @@ export default function RegisterPage() {
         profession,
         education,
         city,
+        state,
         preferredAgeRange,
         religionCommunity,
         locationPreference,
@@ -468,26 +490,41 @@ export default function RegisterPage() {
               )}
               {activeStep === 1 && (
                 <>
-                  <input
-                    className="w-full rounded-2xl border border-slate-200 bg-white/80 px-4 py-3 text-sm text-slate-700 outline-none transition focus:border-brand-300 dark:border-white/10 dark:bg-white/5 dark:text-white"
-                    placeholder="Profession"
-                    aria-label="Profession"
+                  <ComboField
+                    label="Profession"
+                    listId="register-profession-options"
                     value={profession}
-                    onChange={(event) => setProfession(event.target.value)}
+                    options={PROFESSION_OPTIONS}
+                    onChange={setProfession}
                   />
-                  <input
-                    className="w-full rounded-2xl border border-slate-200 bg-white/80 px-4 py-3 text-sm text-slate-700 outline-none transition focus:border-brand-300 dark:border-white/10 dark:bg-white/5 dark:text-white"
-                    placeholder="Education"
-                    aria-label="Education"
+                  <ComboField
+                    label="Education"
+                    listId="register-education-options"
                     value={education}
-                    onChange={(event) => setEducation(event.target.value)}
+                    options={EDUCATION_OPTIONS}
+                    onChange={setEducation}
                   />
-                  <input
-                    className="w-full rounded-2xl border border-slate-200 bg-white/80 px-4 py-3 text-sm text-slate-700 outline-none transition focus:border-brand-300 dark:border-white/10 dark:bg-white/5 dark:text-white"
-                    placeholder="City"
-                    aria-label="City"
+                  <ComboField
+                    label="State"
+                    listId="register-state-options"
+                    value={state}
+                    options={STATE_OPTIONS}
+                    onChange={(value) => {
+                      setState(value);
+                      setError(null);
+                    }}
+                  />
+                  <ComboField
+                    label="City"
+                    listId="register-city-options"
                     value={city}
-                    onChange={(event) => setCity(event.target.value)}
+                    options={
+                      state ? (CITIES_BY_STATE[state] ?? CITY_OPTIONS) : CITY_OPTIONS
+                    }
+                    onChange={(value) => {
+                      setCity(value);
+                      setError(null);
+                    }}
                   />
                   <select
                     className="w-full rounded-2xl border border-slate-200 bg-white/80 px-4 py-3 text-sm text-slate-700 outline-none transition focus:border-brand-300 dark:border-white/10 dark:bg-white/5 dark:text-white"
@@ -503,26 +540,26 @@ export default function RegisterPage() {
               )}
               {activeStep === 2 && (
                 <>
-                  <input
-                    className="w-full rounded-2xl border border-slate-200 bg-white/80 px-4 py-3 text-sm text-slate-700 outline-none transition focus:border-brand-300 dark:border-white/10 dark:bg-white/5 dark:text-white"
-                    placeholder="Preferred age range"
-                    aria-label="Preferred age range"
+                  <ComboField
+                    label="Preferred age range"
+                    listId="register-age-range-options"
                     value={preferredAgeRange}
-                    onChange={(event) => setPreferredAgeRange(event.target.value)}
+                    options={AGE_RANGE_OPTIONS}
+                    onChange={setPreferredAgeRange}
                   />
-                  <input
-                    className="w-full rounded-2xl border border-slate-200 bg-white/80 px-4 py-3 text-sm text-slate-700 outline-none transition focus:border-brand-300 dark:border-white/10 dark:bg-white/5 dark:text-white"
-                    placeholder="Religion / Community"
-                    aria-label="Religion and community"
+                  <ComboField
+                    label="Religion / Community"
+                    listId="register-religion-community-options"
                     value={religionCommunity}
-                    onChange={(event) => setReligionCommunity(event.target.value)}
+                    options={[...RELIGION_OPTIONS, ...COMMUNITY_OPTIONS]}
+                    onChange={setReligionCommunity}
                   />
-                  <input
-                    className="w-full rounded-2xl border border-slate-200 bg-white/80 px-4 py-3 text-sm text-slate-700 outline-none transition focus:border-brand-300 dark:border-white/10 dark:bg-white/5 dark:text-white"
-                    placeholder="Location preference"
-                    aria-label="Location preference"
+                  <ComboField
+                    label="Location preference"
+                    listId="register-location-preference-options"
                     value={locationPreference}
-                    onChange={(event) => setLocationPreference(event.target.value)}
+                    options={CITY_OPTIONS}
+                    onChange={setLocationPreference}
                   />
                 </>
               )}

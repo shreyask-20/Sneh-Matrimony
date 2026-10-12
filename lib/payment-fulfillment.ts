@@ -29,6 +29,10 @@ export async function fulfillPayment(
         status: "PAID",
         razorpayPaymentId,
         razorpaySignature: razorpaySignature ?? payment.razorpaySignature,
+        // Keep the original capture time if this row was already paid (a PAID
+        // row with a missing subscription re-enters here) so the refund
+        // window never drifts forward on a re-run.
+        paidAt: payment.paidAt ?? new Date(),
       },
     });
 

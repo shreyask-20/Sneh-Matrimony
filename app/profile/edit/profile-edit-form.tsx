@@ -6,11 +6,22 @@ import HoroscopeChart from "@/components/profile/HoroscopeChart";
 import Navbar from "@/components/shared/Navbar";
 import BackButton from "@/components/shared/BackButton";
 import Button from "@/components/shared/Button";
+import ComboField from "@/components/shared/ComboField";
 import {
   emptyHoroscopeChart,
   horoscopeChartHouseKeys,
   normalizeHoroscopeChartInput,
 } from "@/lib/horoscope";
+import {
+  AGE_RANGE_OPTIONS,
+  CITY_OPTIONS,
+  COMMUNITY_OPTIONS,
+  CITIES_BY_STATE,
+  EDUCATION_OPTIONS,
+  PROFESSION_OPTIONS,
+  RELIGION_OPTIONS,
+  STATE_OPTIONS,
+} from "@/lib/profile-options";
 
 type Photo = {
   id: number;
@@ -32,6 +43,7 @@ type InitialValues = {
   profession: string | null;
   education: string | null;
   city: string | null;
+  state: string | null;
   religion: string | null;
   community: string | null;
   motherTongue: string | null;
@@ -91,6 +103,7 @@ export default function ProfileEditForm({
   );
   const [education, setEducation] = useState(initialValues?.education ?? "");
   const [city, setCity] = useState(initialValues?.city ?? "");
+  const [state, setState] = useState(initialValues?.state ?? "");
   const [religion, setReligion] = useState(initialValues?.religion ?? "");
   const [community, setCommunity] = useState(initialValues?.community ?? "");
   const [motherTongue, setMotherTongue] = useState(
@@ -414,6 +427,15 @@ export default function ProfileEditForm({
     if (!profession.trim()) newFieldErrors.profession = "This field is required";
     if (!education.trim()) newFieldErrors.education = "This field is required";
     if (!city.trim()) newFieldErrors.city = "This field is required";
+    if (
+      state.trim() &&
+      CITIES_BY_STATE[state.trim()] &&
+      city.trim() &&
+      CITY_OPTIONS.includes(city.trim()) &&
+      !CITIES_BY_STATE[state.trim()].includes(city.trim())
+    ) {
+      newFieldErrors.city = `${city.trim()} is not in ${state.trim()}`;
+    }
     if (!religion.trim()) newFieldErrors.religion = "This field is required";
     if (!community.trim()) newFieldErrors.community = "This field is required";
     if (!motherTongue.trim()) newFieldErrors.motherTongue = "This field is required";
@@ -508,6 +530,7 @@ export default function ProfileEditForm({
         profession,
         education,
         city,
+        state,
         religion,
         community,
         motherTongue,
@@ -743,71 +766,56 @@ export default function ProfileEditForm({
                   <p className="mt-1 text-sm text-red-500">{fieldErrors.height}</p>
                 )}
               </div>
-              <div>
-                <input
-                  className={`w-full rounded-2xl border bg-white/80 px-4 py-3 text-sm text-slate-700 outline-none transition focus:border-brand-300 dark:bg-white/5 dark:text-white ${
-                    fieldErrors.profession ? 'border-red-300' : 'border-slate-200 dark:border-white/10'
-                  }`}
-                  placeholder="Profession"
-                  value={profession}
-                  onChange={(event) => setProfession(event.target.value)}
-                />
-                {fieldErrors.profession && (
-                  <p className="mt-1 text-sm text-red-500">{fieldErrors.profession}</p>
-                )}
-              </div>
-              <div>
-                <input
-                  className={`w-full rounded-2xl border bg-white/80 px-4 py-3 text-sm text-slate-700 outline-none transition focus:border-brand-300 dark:bg-white/5 dark:text-white ${
-                    fieldErrors.education ? 'border-red-300' : 'border-slate-200 dark:border-white/10'
-                  }`}
-                  placeholder="Education"
-                  value={education}
-                  onChange={(event) => setEducation(event.target.value)}
-                />
-                {fieldErrors.education && (
-                  <p className="mt-1 text-sm text-red-500">{fieldErrors.education}</p>
-                )}
-              </div>
-              <div>
-                <input
-                  className={`w-full rounded-2xl border bg-white/80 px-4 py-3 text-sm text-slate-700 outline-none transition focus:border-brand-300 dark:bg-white/5 dark:text-white ${
-                    fieldErrors.city ? 'border-red-300' : 'border-slate-200 dark:border-white/10'
-                  }`}
-                  placeholder="City"
-                  value={city}
-                  onChange={(event) => setCity(event.target.value)}
-                />
-                {fieldErrors.city && (
-                  <p className="mt-1 text-sm text-red-500">{fieldErrors.city}</p>
-                )}
-              </div>
-              <div>
-                <input
-                  className={`w-full rounded-2xl border bg-white/80 px-4 py-3 text-sm text-slate-700 outline-none transition focus:border-brand-300 dark:bg-white/5 dark:text-white ${
-                    fieldErrors.religion ? 'border-red-300' : 'border-slate-200 dark:border-white/10'
-                  }`}
-                  placeholder="Religion"
-                  value={religion}
-                  onChange={(event) => setReligion(event.target.value)}
-                />
-                {fieldErrors.religion && (
-                  <p className="mt-1 text-sm text-red-500">{fieldErrors.religion}</p>
-                )}
-              </div>
-              <div>
-                <input
-                  className={`w-full rounded-2xl border bg-white/80 px-4 py-3 text-sm text-slate-700 outline-none transition focus:border-brand-300 dark:bg-white/5 dark:text-white ${
-                    fieldErrors.community ? 'border-red-300' : 'border-slate-200 dark:border-white/10'
-                  }`}
-                  placeholder="Community / Caste"
-                  value={community}
-                  onChange={(event) => setCommunity(event.target.value)}
-                />
-                {fieldErrors.community && (
-                  <p className="mt-1 text-sm text-red-500">{fieldErrors.community}</p>
-                )}
-              </div>
+              <ComboField
+                label="Profession"
+                listId="profession-options"
+                value={profession}
+                options={PROFESSION_OPTIONS}
+                error={fieldErrors.profession}
+                onChange={setProfession}
+              />
+              <ComboField
+                label="Education"
+                listId="education-options"
+                value={education}
+                options={EDUCATION_OPTIONS}
+                error={fieldErrors.education}
+                onChange={setEducation}
+              />
+              <ComboField
+                label="State"
+                listId="state-options"
+                value={state}
+                options={STATE_OPTIONS}
+                error={fieldErrors.state}
+                onChange={setState}
+              />
+              <ComboField
+                label="City"
+                listId="city-options"
+                value={city}
+                options={
+                  state ? (CITIES_BY_STATE[state] ?? CITY_OPTIONS) : CITY_OPTIONS
+                }
+                error={fieldErrors.city}
+                onChange={setCity}
+              />
+              <ComboField
+                label="Religion"
+                listId="religion-options"
+                value={religion}
+                options={RELIGION_OPTIONS}
+                error={fieldErrors.religion}
+                onChange={setReligion}
+              />
+              <ComboField
+                label="Community / Caste"
+                listId="community-options"
+                value={community}
+                options={COMMUNITY_OPTIONS}
+                error={fieldErrors.community}
+                onChange={setCommunity}
+              />
               <div>
                 <input
                   className={`w-full rounded-2xl border bg-white/80 px-4 py-3 text-sm text-slate-700 outline-none transition focus:border-brand-300 dark:bg-white/5 dark:text-white ${
@@ -1033,71 +1041,47 @@ export default function ProfileEditForm({
               </p>
             </div>
             <div className="grid gap-4 md:grid-cols-2">
-              <div>
-                <input
-                  className={`w-full rounded-2xl border bg-white/80 px-4 py-3 text-sm text-slate-700 outline-none transition focus:border-brand-300 dark:bg-white/5 dark:text-white ${
-                    fieldErrors.preferredAgeRange ? 'border-red-300' : 'border-slate-200 dark:border-white/10'
-                  }`}
-                  placeholder="Preferred age range"
-                  value={preferredAgeRange}
-                  onChange={(event) => setPreferredAgeRange(event.target.value)}
-                />
-                {fieldErrors.preferredAgeRange && (
-                  <p className="mt-1 text-sm text-red-500">{fieldErrors.preferredAgeRange}</p>
-                )}
-              </div>
-              <div>
-                <input
-                  className={`w-full rounded-2xl border bg-white/80 px-4 py-3 text-sm text-slate-700 outline-none transition focus:border-brand-300 dark:bg-white/5 dark:text-white ${
-                    fieldErrors.religionCommunity ? 'border-red-300' : 'border-slate-200 dark:border-white/10'
-                  }`}
-                  placeholder="Religion / community preference"
-                  value={religionCommunity}
-                  onChange={(event) => setReligionCommunity(event.target.value)}
-                />
-                {fieldErrors.religionCommunity && (
-                  <p className="mt-1 text-sm text-red-500">{fieldErrors.religionCommunity}</p>
-                )}
-              </div>
-              <div>
-                <input
-                  className={`w-full rounded-2xl border bg-white/80 px-4 py-3 text-sm text-slate-700 outline-none transition focus:border-brand-300 dark:bg-white/5 dark:text-white ${
-                    fieldErrors.castePreference ? 'border-red-300' : 'border-slate-200 dark:border-white/10'
-                  }`}
-                  placeholder="Caste preference"
-                  value={castePreference}
-                  onChange={(event) => setCastePreference(event.target.value)}
-                />
-                {fieldErrors.castePreference && (
-                  <p className="mt-1 text-sm text-red-500">{fieldErrors.castePreference}</p>
-                )}
-              </div>
-              <div>
-                <input
-                  className={`w-full rounded-2xl border bg-white/80 px-4 py-3 text-sm text-slate-700 outline-none transition focus:border-brand-300 dark:bg-white/5 dark:text-white ${
-                    fieldErrors.subCastePreference ? 'border-red-300' : 'border-slate-200 dark:border-white/10'
-                  }`}
-                  placeholder="Sub-caste preference"
-                  value={subCastePreference}
-                  onChange={(event) => setSubCastePreference(event.target.value)}
-                />
-                {fieldErrors.subCastePreference && (
-                  <p className="mt-1 text-sm text-red-500">{fieldErrors.subCastePreference}</p>
-                )}
-              </div>
-              <div className="md:col-span-2">
-                <input
-                  className={`w-full rounded-2xl border bg-white/80 px-4 py-3 text-sm text-slate-700 outline-none transition focus:border-brand-300 dark:bg-white/5 dark:text-white ${
-                    fieldErrors.locationPreference ? 'border-red-300' : 'border-slate-200 dark:border-white/10'
-                  }`}
-                  placeholder="Location preference"
-                  value={locationPreference}
-                  onChange={(event) => setLocationPreference(event.target.value)}
-                />
-                {fieldErrors.locationPreference && (
-                  <p className="mt-1 text-sm text-red-500">{fieldErrors.locationPreference}</p>
-                )}
-              </div>
+              <ComboField
+                label="Preferred age range"
+                listId="preferred-age-range-options"
+                value={preferredAgeRange}
+                options={AGE_RANGE_OPTIONS}
+                error={fieldErrors.preferredAgeRange}
+                onChange={setPreferredAgeRange}
+              />
+              <ComboField
+                label="Religion / community preference"
+                listId="religion-community-options"
+                value={religionCommunity}
+                options={[...RELIGION_OPTIONS, ...COMMUNITY_OPTIONS]}
+                error={fieldErrors.religionCommunity}
+                onChange={setReligionCommunity}
+              />
+              <ComboField
+                label="Caste preference"
+                listId="caste-preference-options"
+                value={castePreference}
+                options={COMMUNITY_OPTIONS}
+                error={fieldErrors.castePreference}
+                onChange={setCastePreference}
+              />
+              <ComboField
+                label="Sub-caste preference"
+                listId="sub-caste-preference-options"
+                value={subCastePreference}
+                options={COMMUNITY_OPTIONS}
+                error={fieldErrors.subCastePreference}
+                onChange={setSubCastePreference}
+              />
+              <ComboField
+                label="Location preference"
+                listId="location-preference-options"
+                value={locationPreference}
+                options={CITY_OPTIONS}
+                error={fieldErrors.locationPreference}
+                onChange={setLocationPreference}
+                className="md:col-span-2"
+              />
             </div>
             <div>
               <textarea
